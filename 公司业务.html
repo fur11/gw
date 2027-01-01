@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公司业务 - 湖北鑫福地</title>
+<meta name="description" content="湖北鑫福地业务涵盖电力线路、电力设备、机电设备安装与技术服务，太阳能、风能工程建设，电力工程总承包，城市照明、环保、消防、电子智能化工程，以及项目咨询管理、设备销售和建筑劳务分包。">
+<link rel="stylesheet" href="站点样式.css">
+<style>
+/* ===== 公司业务页增强样式 ===== */
+.xfd-hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0d3f50 0%,#12456e 52%,#102337 100%)}
+.xfd-hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+ background-size:42px 42px;mask-image:linear-gradient(90deg,#000,transparent 78%)}
+.xfd-hero::after{content:"";position:absolute;width:420px;height:420px;right:-150px;top:-190px;border-radius:50%;
+ background:radial-gradient(circle,rgba(217,164,65,.28),transparent 68%);pointer-events:none}
+.xfd-hero .wrap{position:relative;z-index:1}
+.xfd-badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:6px 13px;border:1px solid rgba(255,212,122,.45);
+ border-radius:999px;color:#ffd47a;font-size:13px;letter-spacing:1px;background:rgba(255,255,255,.08)}
+.xfd-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#ffd47a;box-shadow:0 0 0 4px rgba(255,212,122,.14)}
+.xfd-hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.xfd-hero-tags span{padding:7px 13px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.09);
+ color:#eaf2f8;font-size:14px}
+.xfd-layout{padding-top:28px}
+.xfd-section-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.xfd-section-title h2{margin:0;font-size:clamp(21px,2.2vw,27px);letter-spacing:1px;position:relative;padding-left:14px}
+.xfd-section-title h2::before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:5px;border-radius:3px;background:var(--red)}
+.xfd-section-title span{color:var(--ink-2);font-size:14px}
+.xfd-tab-grid{gap:14px;margin-bottom:20px}
+.xfd-biz-tab{min-height:112px;height:100%;padding:17px 16px;text-align:left;align-items:flex-start;gap:13px;
+ border-radius:12px;background:linear-gradient(160deg,#fff,#f8fafc);box-shadow:0 4px 14px rgba(20,30,50,.04);transition:.2s}
+.xfd-biz-tab:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(20,30,50,.1)}
+.xfd-biz-tab.active{background:linear-gradient(135deg,#c8102e,#9e0c23);border-color:var(--red);box-shadow:0 14px 28px rgba(200,16,46,.22)}
+.xfd-tab-icon{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;flex:none;
+ background:rgba(18,69,110,.09);color:var(--blue)}
+.xfd-tab-icon svg{width:25px;height:25px}
+.xfd-biz-tab.active .xfd-tab-icon{background:rgba(255,255,255,.16);color:#fff}
+.xfd-tab-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.xfd-tab-text b{font-size:12px;letter-spacing:1.5px;color:var(--gold)}
+.xfd-tab-text strong{font-size:17px;line-height:1.35;color:var(--ink)}
+.xfd-tab-text small{font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+.xfd-biz-tab.active .xfd-tab-text strong,.xfd-biz-tab.active .xfd-tab-text small{color:#fff}
+.xfd-biz-tab.active .xfd-tab-text small{color:rgba(255,255,255,.78)}
+.xfd-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(22px,3vw,32px);margin-bottom:22px;
+ box-shadow:0 12px 30px rgba(20,30,50,.06);scroll-margin-top:90px}
+.xfd-panel .bp-top{gap:20px;align-items:flex-start}
+.xfd-biz-icon{width:74px;height:74px;border-radius:18px;display:grid;place-items:center;flex:none;color:#fff;
+ background:linear-gradient(135deg,#12456e,#117c86);box-shadow:0 12px 22px rgba(18,69,110,.22)}
+.xfd-biz-icon svg{width:39px;height:39px}
+.xfd-panel h3{margin:2px 0 9px;font-size:clamp(21px,2.2vw,25px)}
+.xfd-panel .bp-top p{font-size:15.5px;line-height:1.9;color:var(--ink-2)}
+.xfd-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.xfd-service-item{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;border:1px solid var(--line);
+ border-radius:10px;background:linear-gradient(160deg,#f8fafc,#fff);color:var(--ink);font-size:15px;line-height:1.65}
+.xfd-check{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:2px;
+ background:rgba(200,16,46,.1);color:var(--red)}
+.xfd-check svg{width:13px;height:13px}
+.xfd-keywords{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.xfd-keywords span{padding:5px 11px;border-radius:999px;background:#eef6f7;color:#0d6872;font-size:13px;border:1px solid #d7ebed}
+.xfd-value{margin-top:22px;padding:16px 18px;border-left:4px solid var(--gold);border-radius:0 10px 10px 0;
+ background:#fffaf0;color:#6b4b12;font-size:15px}
+.xfd-value b{color:#8a5a00}
+.xfd-process{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.xfd-step{position:relative;padding:18px 12px 16px;text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.xfd-step::before{counter-increment:xfdstep;content:counter(xfdstep);display:grid;place-items:center;width:34px;height:34px;
+ margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red-d));color:#fff;font-weight:700}
+.xfd-step b{display:block;font-size:15.5px;margin-bottom:4px}
+.xfd-step span{font-size:13px;color:var(--ink-2);line-height:1.5}
+.xfd-process{counter-reset:xfdstep}
+.xfd-adv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.xfd-adv{padding:20px 18px;border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:10px;background:#fff}
+.xfd-adv:nth-child(2){border-top-color:#117c86}
+.xfd-adv:nth-child(3){border-top-color:var(--gold)}
+.xfd-adv:nth-child(4){border-top-color:var(--red)}
+.xfd-adv h4{margin:0 0 8px;font-size:17px}
+.xfd-adv p{margin:0;font-size:14px;line-height:1.75;color:var(--ink-2)}
+.xfd-side-cta{margin-top:14px;padding:18px;border-radius:10px;color:#fff;background:linear-gradient(135deg,#12456e,#0d6872)}
+.xfd-side-cta b{display:block;font-size:16px;margin-bottom:6px}
+.xfd-side-cta p{margin:0 0 13px;font-size:13px;line-height:1.7;color:rgba(255,255,255,.82)}
+.xfd-side-cta a{display:inline-flex;min-height:38px;align-items:center;padding:0 15px;border-radius:6px;background:#fff;color:#12456e;font-weight:700;font-size:14px}
+.side-nav button{width:100%;border:0;background:transparent;font:inherit;text-align:left;cursor:pointer}
+.side-nav button.on{background:var(--red);color:#fff}
+@media (max-width:900px){
+ .xfd-service-grid{grid-template-columns:1fr}
+ .xfd-process{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .xfd-adv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+ .xfd-process,.xfd-adv-grid{grid-template-columns:1fr}
+ .xfd-panel{padding:21px 18px}
+ .xfd-biz-tab{min-height:auto}
+}
+</style>
+</head>
+<body data-page="公司业务">
+<a class="skip-link" href="#main">跳转到主要内容</a>
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="topbar-left">
+      <a href="首页.html">中国政府网</a><span class="sep">|</span>
+      <a href="信息公开.html">国资委</a><span class="sep">|</span>
+      <a href="服务中心.html">站点群</a>
+    </div>
+    <div class="topbar-right">
+      <a href="首页.html" class="lang active">中文</a>
+      <a href="首页.html" class="lang">ENG</a>
+    </div>
+  </div>
+</div>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="首页.html">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="xinfudi_logo.jpg" alt="鑫福地">
+      </span>
+      <span class="brand-text">
+        <b>湖北鑫福地</b>
+        <i>  X I N F U D I</i>
+      </span>
+    </a>
+    <form class="search" role="search" id="siteSearch" autocomplete="off">
+      <label class="sr-only" for="q">站内搜索</label>
+      <input id="q" name="q" type="search" placeholder="站内搜索：新闻、业务、公告">
+      <button type="submit" aria-label="搜索">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      </button>
+    </form>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
+      <span></span><span></span><span></span><em>菜单</em>
+    </button>
+  </div>
+</header>
+<nav class="mainnav" id="primaryNav" aria-label="主导航">
+  <div class="wrap nav-row"><div class="nav-item"><a class="nav-link" href="首页.html">首页</a></div><div class="nav-item"><a class="nav-link" href="资讯动态.html">资讯动态<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="资讯动态.html">公司要闻</a><a href="资讯动态.html">综合新闻</a><a href="资讯动态.html">媒体聚焦</a><a href="资讯动态.html">国资动态</a></div></div></div><div class="nav-item"><a class="nav-link" href="公司介绍.html">公司介绍<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="公司介绍.html">公司概况</a><a href="公司介绍.html">公司领导</a><a href="公司介绍.html">董事会</a><a href="公司介绍.html">组织架构</a><a href="公司介绍.html">企业文化</a></div></div></div><div class="nav-item active"><a class="nav-link" href="公司业务.html">公司业务<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="公司业务.html">电力与机电</a><a href="公司业务.html">新能源工程</a><a href="公司业务.html">专业工程施工</a><a href="公司业务.html">项目管理与配套</a></div></div></div><div class="nav-item"><a class="nav-link" href="科技创新.html">科技创新</a></div><div class="nav-item"><a class="nav-link" href="社会责任.html">社会责任<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="社会责任.html">可持续发展报告</a><a href="社会责任.html">履责实践</a><a href="社会责任.html">优秀案例</a><a href="社会责任.html">公益项目</a><a href="社会责任.html">相关荣誉</a></div></div></div><div class="nav-item"><a class="nav-link" href="服务中心.html">服务中心<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="服务中心.html">生态协作平台</a><a href="服务中心.html">国能e招</a><a href="服务中心.html">国能e购</a><a href="服务中心.html">国能e商</a><a href="服务中心.html">国能e电</a><a href="服务中心.html">国能e链</a><a href="服务中心.html">擎源大模型（电力）</a><a href="服务中心.html">擎源大模型（煤炭）</a><a href="服务中心.html">煤基新材料现代产业链共链平台</a><a href="服务中心.html">人才招聘</a></div></div></div><div class="nav-item"><a class="nav-link" href="信息公开.html">信息公开<svg class="caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><div class="mega"><div class="mega-inner"><a href="信息公开.html">组织架构</a><a href="信息公开.html">安全环保情况</a><a href="信息公开.html">主要财务情况</a><a href="信息公开.html">公示公告</a><a href="信息公开.html">人事信息</a><a href="信息公开.html">监督举报</a></div></div></div></div>
+</nav>
+<main id="main">
+<div class="wrap crumb"><a href="首页.html">首页</a><span>›</span><em>公司业务</em></div>
+<section class="page-head">
+  <div class="wrap">
+    <!-- <div class="xfd-badge">电力工程 · 新能源建设 · 智能化施工</div> -->
+    <h1>公司业务</h1>
+    <p class="page-en">Engineering &amp; Technical Services</p>
+    <p class="page-desc">围绕电力线路、电力设备、机电设备安装与技术服务，延伸布局太阳能、风能等新能源工程，以及照明、环保、消防、电子智能化等专业施工，为客户提供节能、优质、可落地的工程实施方案。</p>
+    <!-- <div class="xfd-hero-tags"> -->
+      <!-- <span>电力工程总承包</span> -->
+      <!-- <span>新能源建设运维</span> -->
+      <!-- <span>专业工程施工</span> -->
+      <!-- <span>项目咨询管理</span> -->
+      <!-- <span>设备材料配套</span> -->
+    <!-- </div> -->
+  </div>
+</section>
+<div class="wrap layout xfd-layout">
+  <div class="content">
+    <section class="panel" id="business-detail">
+      <div class="xfd-section-title">
+        <h2>业务板块</h2>
+        <span>按工程类型与服务阶段，形成四大协同业务方向</span>
+      </div>
+
+      <div class="btab-row xfd-tab-grid" role="tablist" aria-label="公司业务分类">
+        <button class="btab xfd-biz-tab active" type="button" role="tab" aria-selected="true" aria-controls="panel-power" data-biz="power">
+          <span class="xfd-tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"/></svg>
+          </span>
+          <span class="xfd-tab-text"><b>01</b><strong>电力与机电</strong><small>线路设备安装 · 施工总承包</small></span>
+        </button>
+        <button class="btab xfd-biz-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-energy" data-biz="energy">
+          <span class="xfd-tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><path d="M8 2v2M8 12v2M2 8h2M12 8h2M4.2 4.2l1.4 1.4M10.4 10.4l1.4 1.4M11.8 4.2l-1.4 1.4M5.6 10.4l-1.4 1.4"/><path d="M14 17c2.5-2.2 5-2.2 7 0-2 2.2-4.5 2.2-7 0zM14 20.5c2.5-2.2 5-2.2 7 0"/></svg>
+          </span>
+          <span class="xfd-tab-text"><b>02</b><strong>新能源工程</strong><small>太阳能 · 风能 · 建设运维</small></span>
+        </button>
+        <button class="btab xfd-biz-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-construction" data-biz="construction">
+          <span class="xfd-tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l8-5 8 5v11"/><path d="M8 21v-6h8v6M8 11h.01M12 11h.01M16 11h.01"/></svg>
+          </span>
+          <span class="xfd-tab-text"><b>03</b><strong>专业工程施工</strong><small>照明 · 环保 · 消防 · 智能化</small></span>
+        </button>
+        <button class="btab xfd-biz-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-support" data-biz="support">
+          <span class="xfd-tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a2 2 0 0 1 2 2v14H7V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 13h6M9 17h4"/><path d="M5 8H3v11h4M19 8h2v11h-4"/></svg>
+          </span>
+          <span class="xfd-tab-text"><b>04</b><strong>管理与配套</strong><small>咨询管理 · 劳务 · 设备销售</small></span>
+        </button>
+      </div>
+
+      <div class="bpanel-wrap">
+        <div class="bpanel xfd-panel active" id="panel-power" data-biz-panel="power" role="tabpanel">
+          <div class="bp-top">
+            <div class="xfd-biz-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"/></svg>
+            </div>
+            <div>
+              <h3>电力与机电工程</h3>
+              <p>面向电力线路、电力设备、机电设备及高低压配电系统，提供安装、施工、调试与技术服务，并依托电力工程施工总承包能力和设备材料供应能力，支撑项目从方案实施到稳定交付。</p>
+            </div>
+          </div>
+          <div class="xfd-service-grid">
+            <div class="xfd-service-item"><span class="xfd-check"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.4 2.3L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>电力线路、电力设备安装及技术服务</span></div>
+            <div class="xfd-service-item"><span class="xfd-check"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.4 2.3L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>机电设备安装、调试与技术服务</span></div>
+            <div class="xfd-service-item"><span class="xfd-check"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.4 2.3L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>电力工程施工总承包及相关施工组织</span></div>
+            <div class="xfd-service-item"><span class="xfd-check"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.4 2.3L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>高低压配电设备、电缆桥架销售与配套</span></div>
+          </div>
+          <div class="xfd-keywords"><span>线路架设</span><span>设备安装</span><span>配电系统</span><span>机电调试</span><span>总承包施工</span></div>
+          <div class="xfd-value"><b>交付价值：</b>以规范施工、设备配套和技术服务相衔接，提升供配电系统建设质量与运行可靠性。</div>
+        </div>
+
+        <div class="bpanel xfd-panel" id="panel-energy" data-biz-panel="energy" role="tabpanel">
+          <div class="bp-top">
+            <div class="xfd-biz-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><path d="M8 2v2M8 12v2M2 8h2M12 8h2M4.2 4.2l1.4 1.4M10.4 10.4l1.4 1.4M11.8 4.2l-1.4 1.4M5.6 10.4l-1.4 1.4"/><path d="M14 17c2.5-2.2 5-2.2 7 0-2 2.2-4.5 2.2-7 0zM14 20.5c2.5-2.2 5-2.2 7 0"/></svg>
+            </div>
+            <div>
+              <h3>新能源工程建设与服务</h3>
+              <p>围绕太阳能、风能等清洁能源项目，提供工程安装、施工、技术咨询及新能源技术开发、推广、建设和维护服务，协助客户构建低碳、节能、可持续的能源应用体系。</p>
+            </div>
+          </div>
+          <div class="xfd-service-grid">
+            <div class="xfd-service-item"><span class="xfd-check"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.4 2.3L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>太阳能工程安装、施工及技术咨询</span></div>
+            <div class="xfd-service-item"><span class="xfd-check"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.4 2.3L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>风能工程安装、施工及技术咨询</span></div>
+            <div class="xfd-service-item"><span class="xfd-check"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.4 2.3L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>新能源项目技术开发、咨询与推广</span></div>
+            <div class="xfd-service-item"><span class="xfd-check"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.4 2.3L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>新能源项目建设、维护与持续服务</span></div>
+          </div>
+          <div class="xfd-keywords"><span>光伏发电</span><span>风电工程</span><span>节能方案</span><span>技术咨询</span><span>建设运维</span></div>
+          <div class="xfd-value"><b>交付价值：</b>结合项目场地、用电需求与运行条件，统筹建设与后期维护，提高清洁能源项目落地效率。</div>
+        </div>
+
+        <div class="bpanel xfd-panel" id="panel-construction" data-biz-panel="construction" role="tabpanel">
+          <div class="bp-top">
+            <div class="xfd-biz-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l8-5 8 5v11"/><path d="M8 21v-6h8v6M8 11h.01M12 11h.01M16 11h.01"/></svg>
+            </div>
+            <div>
+              <h3>专业工程施工</h3>
+              <p>覆盖城市及道路照明、环保、消防、电子智能化等工程领域，以多专业施工协同和标准化现场管理，服务城市建设、产业园区、公共建筑及配套设施等应用场景。</p>
+            </div>
+          </div>
+          <div class="xfd-service-grid">
+            <div class="xfd-service-item"><span class="xfd-check"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.4 2.3L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>城市及道路照明工程施工</span></div>
+            <div class="xfd-service-item"><span class="xfd-check"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.4 2.3L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>环保工程施工与配套实施</span></div>
+            <div class="xfd-service-item"><span class="xfd-check"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.4 2.3L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>消防工程施工及消防器材配套</span></div>
+            <div class="xfd-service-item"><span class="xfd-check"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.4 2.3L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>电子智能化工程施工与系统集成配合</span></div>
+          </div>
+          <div class="xfd-keywords"><span>道路照明</span><span>环保设施</span><span>消防系统</span><span>智能化工程</span><span>器材销售</span></div>
+          <div class="xfd-value"><b>交付价值：</b>通过多专业协同与工序衔接，减少交叉施工风险，提升工程整体完成质量。</div>
+        </div>
+
+        <div class="bpanel xfd-panel" id="panel-support" data-biz-panel="support" role="tabpanel">
+          <div class="bp-top">
+            <div class="xfd-biz-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a2 2 0 0 1 2 2v14H7V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 13h6M9 17h4"/><path d="M5 8H3v11h4M19 8h2v11h-4"/></svg>
+            </div>
+            <div>
+              <h3>项目管理与资源配套</h3>
+              <p>以建设工程项目咨询、项目管理、建筑劳务分包和设备材料销售为支撑，统筹方案、人员、材料与施工进度，为客户提供节能优质的一体化施工方案。</p>
+            </div>
+          </div>
+          <div class="xfd-service-grid">
+            <div class="xfd-service-item"><span class="xfd-check"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.4 2.3L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>建设工程项目咨询与技术方案支持</span></div>
+            <div class="xfd-service-item"><span class="xfd-check"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.4 2.3L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>建设工程项目管理及施工组织协调</span></div>
+            <div class="xfd-service-item"><span class="xfd-check"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.4 2.3L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>建筑劳务分包与施工资源组织</span></div>
+            <div class="xfd-service-item"><span class="xfd-check"><svg viewBox="0 0 12 12"><path d="M2 6.2l2.4 2.3L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>机电设备、消防器材、电缆桥架销售</span></div>
+          </div>
+          <div class="xfd-keywords"><span>工程咨询</span><span>项目管理</span><span>劳务分包</span><span>材料供应</span><span>节能方案</span></div>
+          <div class="xfd-value"><b>交付价值：</b>以前期咨询、过程管理和资源配套形成闭环，帮助客户控制施工衔接、质量与交付节奏。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="xfd-process">
+      <div class="xfd-section-title"><h2>服务流程</h2><span>从需求研判到建设维护，形成清晰的项目实施路径</span></div>
+      <div class="xfd-process">
+        <div class="xfd-step"><b>需求勘察</b><span>了解现场条件、用电需求与建设目标</span></div>
+        <div class="xfd-step"><b>方案编制</b><span>结合节能、安全、投资与工期优化方案</span></div>
+        <div class="xfd-step"><b>设备配套</b><span>组织设备材料、施工力量与进度计划</span></div>
+        <div class="xfd-step"><b>施工调试</b><span>按规范推进安装、施工、调试与验收</span></div>
+        <div class="xfd-step"><b>运维服务</b><span>提供后续维护、技术支持与运行保障</span></div>
+      </div>
+    </section>
+
+    <section class="panel" id="xfd-advantages">
+      <div class="xfd-section-title"><h2>业务协同优势</h2><span>围绕工程交付与客户长期使用价值</span></div>
+      <div class="xfd-adv-grid">
+        <div class="xfd-adv"><h4>多专业协同</h4><p>覆盖电力、机电、新能源、照明、环保、消防和智能化等相关工程，便于跨专业统筹实施。</p></div>
+        <div class="xfd-adv"><h4>节能导向</h4><p>结合项目实际场景优化技术路线、设备选型与施工方案，兼顾建设质量和运行能效。</p></div>
+        <div class="xfd-adv"><h4>全过程服务</h4><p>贯通咨询、施工、调试、设备配套、项目管理和后期维护，减少环节衔接成本。</p></div>
+        <div class="xfd-adv"><h4>可靠交付</h4><p>注重现场安全、施工规范、质量验收与进度管理，为项目稳定运行提供服务保障。</p></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="side">
+    <h3>业务导航</h3>
+    <nav class="side-nav" aria-label="业务分类导航">
+      <button class="on" type="button" data-side-biz="power">电力与机电</button>
+      <button type="button" data-side-biz="energy">新能源工程</button>
+      <button type="button" data-side-biz="construction">专业工程施工</button>
+      <button type="button" data-side-biz="support">管理与配套</button>
+    </nav>
+    <h3 style="margin-top:22px">快速查看</h3>
+    <nav class="side-nav" aria-label="页面内容导航">
+      <a href="#xfd-process">服务流程</a>
+      <a href="#xfd-advantages">协同优势</a>
+    </nav>
+    <div class="xfd-side-cta">
+      <b>工程业务咨询</b>
+      <p>如您有电力安装、新能源建设、专业工程施工或项目配套需求，可通过服务中心了解合作流程。</p>
+      <a href="服务中心.html">进入服务中心</a>
+    </div>
+  </aside>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-nav">
+      <nav aria-label="页脚导航"><a href="首页.html">首页</a><a href="资讯动态.html">资讯动态</a><a href="公司介绍.html">公司介绍</a><a href="公司业务.html">公司业务</a><a href="科技创新.html">科技创新</a><a href="社会责任.html">社会责任</a><a href="服务中心.html">服务中心</a><a href="信息公开.html">信息公开</a></nav>
+    </div>
+    <div class="foot-links">
+      <div class="link-row"><h4>政府网站</h4><div class="chips"><a href="服务中心.html">中国政府网</a><a href="服务中心.html">国资委</a><a href="服务中心.html">外交部</a><a href="服务中心.html">发展改革委</a><a href="服务中心.html">科技部</a><a href="服务中心.html">工业和信息化部</a><a href="服务中心.html">国家民委</a><a href="服务中心.html">财政部</a><a href="服务中心.html">人力资源社会保障部</a><a href="服务中心.html">自然资源部</a><a href="服务中心.html">生态环境部</a><a href="服务中心.html">住房城乡建设部</a><a href="服务中心.html">应急管理部</a><a href="服务中心.html">国家统计局</a><a href="服务中心.html">国家矿山安全监察局</a><a href="服务中心.html">国家知识产权局</a></div></div>
+      
+      <div class="link-row"><h4>中央企业网站</h4><div class="chips"><a href="服务中心.html">中国石油化工公司公司</a><a href="服务中心.html">中国石油天然气公司公司</a><a href="服务中心.html">中国海洋石油总公司</a><a href="服务中心.html">中国华能公司公司</a><a href="服务中心.html">中国大唐公司公司</a><a href="服务中心.html">国家电网公司</a><a href="服务中心.html">中国南方电网有限责任公司</a><a href="服务中心.html">中国华电公司公司</a><a href="服务中心.html">中国电力投资公司公司</a><a href="服务中心.html">中国中化公司公司</a><a href="服务中心.html">中国远洋海运公司有限公司</a><a href="服务中心.html">中国中煤能源公司公司</a></div></div>
+      <div class="link-row"><h4>知名媒体</h4><div class="chips"><a href="服务中心.html">人民网</a><a href="服务中心.html">凤凰网</a><a href="服务中心.html">网易</a><a href="服务中心.html">新华网</a><a href="服务中心.html">中国网</a><a href="服务中心.html">央视网</a><a href="服务中心.html">央广网</a><a href="服务中心.html">中青在线</a><a href="服务中心.html">中新网</a><a href="服务中心.html">中国科技网</a><a href="服务中心.html">中国行业报协会</a><a href="服务中心.html">中国产业网</a><a href="服务中心.html">新浪网</a><a href="服务中心.html">东方网</a><a href="服务中心.html">北方网</a><a href="服务中心.html">南方网</a><a href="服务中心.html">千龙网</a><a href="服务中心.html">国际在线</a></div></div>
+    </div>
+    <div class="foot-bottom">
+      <p>Copyright 2027  湖北鑫福地能源建设有限公司 版权所有　鄂ICP备11008625号 公安部备案号42010602002189</p>
+      <p>推荐使用极速模式、谷歌、火狐、Edge浏览器访问　</p>
+    </div>
+  </div>
+</footer>
+<button class="to-top" id="toTop" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24"><path d="M12 5l7 8h-4v6h-6v-6H5z" fill="currentColor"/></svg>
+</button>
+<script src="站点脚本.js"></script>
+<script>
+(function () {
+  'use strict';
+  var tabs = document.querySelectorAll('.xfd-biz-tab');
+  var sideButtons = document.querySelectorAll('[data-side-biz]');
+  var detail = document.getElementById('business-detail');
+
+  function syncSide(key) {
+    Array.prototype.forEach.call(sideButtons, function (btn) {
+      btn.classList.toggle('on', btn.getAttribute('data-side-biz') === key);
+    });
+  }
+
+  Array.prototype.forEach.call(tabs, function (tab) {
+    tab.addEventListener('click', function () {
+      syncSide(tab.getAttribute('data-biz'));
+    });
+  });
+
+  Array.prototype.forEach.call(sideButtons, function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-side-biz');
+      var targetTab = document.querySelector('.xfd-biz-tab[data-biz="' + key + '"]');
+      if (targetTab) targetTab.click();
+      syncSide(key);
+      if (detail) {
+        detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
